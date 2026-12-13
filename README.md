@@ -18,11 +18,11 @@
 
 ## Requirements
 
-Coffee runs **only in Docker**, and the dashboard is reachable **only on this computer** at <http://localhost:3002>. You do not need Node.js installed.
+Coffee runs **only in Docker**. By default the dashboard is reachable **only on this computer** at <http://localhost:3002>, and you can opt in to [sharing it on your network](#share-on-your-network-optional). You do not need Node.js installed.
 
 | Part | How it runs |
 | --- | --- |
-| **Dashboard** (web UI) | Port **3002** in the container, published as `127.0.0.1:3002` (loopback only, never exposed to your network) |
+| **Dashboard** (web UI) | Port **3002** in the container, published as `127.0.0.1:3002` by default (loopback only, not exposed to your network) |
 | **Discord bot** | No port. It connects *out* to Discord over HTTPS. |
 
 The bot and dashboard run in the same container. Running `node index.js` or `npm start` outside Docker is blocked on purpose.
@@ -62,7 +62,7 @@ docker compose up -d --build
 docker compose logs -f      # shows the invite link (Ctrl+C to stop watching)
 ```
 
-On Windows you can instead double-click **`start.bat`**: it creates `.env`, starts Coffee and opens the dashboard.
+On Windows you can instead double-click **`start.bat`** (with Docker Desktop running). It asks for your bot token (paste it and press Enter), writes `.env`, starts Coffee, shows your invite link and opens the dashboard. Run it again any time to change settings; press Enter to keep a value.
 
 Then:
 
@@ -74,6 +74,17 @@ The dashboard is at <http://localhost:3002>. Sign-in is by one-time `/dashboard`
 Slash commands register automatically; new global commands can take a few minutes to appear.
 
 The container restarts by itself after a reboot (`restart: unless-stopped`) as long as Docker starts with the computer.
+
+## Share on your network (optional)
+
+To let another device on your Wi-Fi/LAN open the dashboard, add these to `.env` (use your PC's address from `ipconfig`; `start.bat` can do this for you):
+
+```
+DASHBOARD_BIND=0.0.0.0
+PUBLIC_URL=http://192.168.1.24:3002
+```
+
+Then allow the port through your firewall and run `docker compose up -d`. `PUBLIC_URL` must be the address people type in the browser, because `/dashboard` sign-in links are built from it. With a non-local `PUBLIC_URL`, `/dashboard` hands a sign-in link to every seller and server manager instead of only the bot's owner, and the dashboard uses plain HTTP, so only do this on a network you trust and remove the two lines when you are done.
 
 ## Everyday commands
 
@@ -89,9 +100,10 @@ All data (database, session secret) lives in `./data`, which is mounted into the
 
 ## Troubleshooting
 
-- **Port 3002 is already in use**: stop whatever uses it, or change the left-hand number in `docker-compose.yml` (`127.0.0.1:3002:3002` → `127.0.0.1:3010:3002`) and also set `PUBLIC_URL` there to `http://localhost:3010`.
+- **Port 3002 is already in use**: stop whatever uses it, or set `HOST_PORT=3010` in `.env` (and `PUBLIC_URL` too if you share on your network), then run `docker compose up -d`. `start.bat` can do this for you.
 - **`BOT_TOKEN is missing`**: `.env` is missing or the token is empty. Edit it and run `docker compose up -d`.
-- **Dashboard will not open**: check `docker compose ps` shows `healthy`, and that you are on the same computer as Docker.
+- **Dashboard will not open**: check `docker compose ps` shows `healthy`, and that you are on the same computer as Docker (or that network sharing is on, see below).
+- **Other devices can't connect**: check `docker compose ps` shows `0.0.0.0:<port>`, that the firewall allows the port, and that your network profile is Private.
 - **Always-on host**: keep the computer awake (disable sleep and lid-close sleep) while the bot is in use.
 
 ## Commands

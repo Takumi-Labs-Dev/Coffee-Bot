@@ -1,1 +1,3 @@
-*.bat text eol=crlf
+# Keep Windows line endings exactly as committed, including in GitHub ZIP downloads.
+*.bat -text
+*.ps1 -text

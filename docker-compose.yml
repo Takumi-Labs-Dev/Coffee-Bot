@@ -1,5 +1,7 @@
-# Coffee runs in Docker only. The dashboard is published on this computer's loopback
+# Coffee runs in Docker only. By default the dashboard is published on this computer's loopback
 # interface (127.0.0.1), so it is reachable at http://localhost:3002 and nowhere else.
+# To share it on your network, set DASHBOARD_BIND=0.0.0.0 and PUBLIC_URL in .env
+# (start.bat / start.ps1 does this for you).
 name: coffee
 
 services:
@@ -9,8 +11,8 @@ services:
     restart: unless-stopped
     init: true
     ports:
-      # 127.0.0.1 = this computer only. The bot itself needs no open port (it connects out to Discord).
-      - "127.0.0.1:3002:3002"
+      # Default 127.0.0.1 = this computer only. The bot itself needs no open port (it connects out to Discord).
+      - "${DASHBOARD_BIND:-127.0.0.1}:${HOST_PORT:-3002}:3002"
     volumes:
       - ./data:/app/data
     env_file:
@@ -18,5 +20,5 @@ services:
     environment:
       - DB_PATH=/app/data/coffee.sqlite
       - DASHBOARD_PORT=3002
-      - PUBLIC_URL=http://localhost:3002
+      - PUBLIC_URL=${PUBLIC_URL:-http://localhost:${HOST_PORT:-3002}}
       - RUNNING_IN_DOCKER=1
