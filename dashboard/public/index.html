@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee — Sign in</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login">
+    <img class="mascot" src="assets/mascot.gif" alt="A smiling pixel coffee mug">
+    <h1>Coffee</h1>
+    <p>Your cozy shop dashboard</p>
+    <div class="box">
+      <div class="error" id="error" role="alert" hidden></div>
+      <h2>Sign in</h2>
+      <ol>
+        <li>In your Discord server, type <code>/dashboard</code></li>
+        <li>Press <b>Open dashboard</b> (or copy the link into this browser)</li>
+      </ol>
+      <form id="paste">
+        <label for="link">…or paste your sign-in link here</label>
+        <input id="link" autocomplete="off" placeholder="https://…/#login=…">
+        <div class="buttons"><button class="primary">Sign in</button><a class="btn" id="invite" target="_blank" rel="noopener" hidden>Add Coffee to a server</a></div>
+      </form>
+    </div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

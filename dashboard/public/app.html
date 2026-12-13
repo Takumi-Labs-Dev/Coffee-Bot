@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee — Dashboard</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="scene"><h1 class="title">Coffee<small id="guild-name">dashboard</small></h1></div>
+    <div class="bar">
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="menu" aria-selected="true"><img class="px" src="assets/icon-shop.png" alt="">Menu</button>
+        <button role="tab" data-tab="sales" aria-selected="false"><img class="px" src="assets/icon-receipt.png" alt="">Sales</button>
+        <button role="tab" data-tab="settings" aria-selected="false"><img class="px" src="assets/icon-gear.png" alt="">Settings</button>
+      </nav>
+      <div class="who">
+        <select id="shop-picker" aria-label="Shop" hidden></select>
+        <img id="avatar" alt="" hidden>
+        <span class="pixel" id="user-name"></span>
+        <button class="small" id="logout">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="box empty" id="no-shop" hidden>
+      <img class="px" src="assets/mascot-sleep.png" alt="A sleeping pixel mug">
+      <h3>No shop here yet</h3>
+      <p>Run <code>/setup</code> in your Discord server, then reload this page.</p>
+    </div>
+
+    <section id="tab-menu" hidden>
+      <div class="stats">
+        <div class="box"><b id="s-items">0</b><span>items</span></div>
+        <div class="box"><b id="s-stock">0</b><span>in stock</span></div>
+        <div class="box"><b id="s-out">0</b><span>sold out</span></div>
+        <div class="box"><b id="s-units">0</b><span>total units</span></div>
+      </div>
+      <div class="columns">
+        <div class="box">
+          <h2><img class="px" src="assets/icon-bean.png" alt="">Your menu</h2>
+          <p class="hint">Emoji, name, price, stock. Nothing changes in Discord until you press Save.</p>
+          <div id="rows"></div>
+          <div class="buttons">
+            <button class="honey" id="add-item">+ Add item</button>
+            <button id="add-category">+ Add category</button>
+          </div>
+          <datalist id="emoji-list"></datalist>
+        </div>
+        <div class="box preview">
+          <h2><img class="px" src="assets/icon-mug.png" alt="">Discord preview</h2>
+          <div class="embed"><strong id="preview-title"></strong><div id="preview-body"></div><img class="banner" src="assets/preview-shop.png" alt=""></div>
+        </div>
+      </div>
+      <div class="savebar" id="savebar" hidden>
+        <span class="pixel">You have unsaved changes</span>
+        <span class="buttons" style="margin:0"><button class="small" id="discard">Discard</button><button class="primary small" id="save">Save &amp; update Discord</button></span>
+      </div>
+    </section>
+
+    <section id="tab-sales" hidden>
+      <div class="stats">
+        <div class="box"><b id="t-sales">0</b><span>total sales</span></div>
+        <div class="box"><b id="t-buyers">0</b><span>unique buyers</span></div>
+      </div>
+      <div class="box">
+        <h2><img class="px" src="assets/icon-receipt.png" alt="">Sales history</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Buyer</th><th>Items</th><th>Paid</th><th>Date</th><th></th></tr></thead>
+          <tbody id="sales"></tbody>
+        </table></div>
+        <div class="empty" id="no-sales" hidden><img class="px" src="assets/mascot-sleep.png" alt=""><p>No sales yet.</p></div>
+      </div>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <form class="box" id="settings">
+        <h2><img class="px" src="assets/icon-gear.png" alt="">Shop settings</h2>
+        <p class="hint">Pick from your server — no IDs to copy. Or run <code>/setup</code> in Discord to create everything.</p>
+        <div class="grid2">
+          <div><label for="name">Shop name</label><input id="name" name="name" maxlength="60"></div>
+          <div><label for="c1">Menu channel</label><select id="c1" name="shop_channel_id" data-kind="text"></select></div>
+          <div><label for="c2">Order button channel</label><select id="c2" name="ticket_panel_channel_id" data-kind="text"></select></div>
+          <div><label for="c3">Ticket category</label><select id="c3" name="ticket_category_id" data-kind="category"></select></div>
+          <div><label for="c4">Vouches channel</label><select id="c4" name="vouch_channel_id" data-kind="text"></select></div>
+          <div><label for="c5">Sales log channel</label><select id="c5" name="log_channel_id" data-kind="text"></select></div>
+          <div><label for="c6">Stock news channel</label><select id="c6" name="stock_updates_channel_id" data-kind="text"></select></div>
+          <div><label for="c7">Role to ping on stock news</label><select id="c7" name="customer_role_id" data-kind="role"></select></div>
+        </div>
+        <div class="buttons">
+          <button class="primary" type="submit">Save settings</button>
+          <button type="button" id="post-menu">Post menu</button>
+          <button type="button" id="post-panel">Post order buttons</button>
+        </div>
+      </form>
+      <div class="box" id="danger" hidden>
+        <h2><img class="px" src="assets/icon-cross.png" alt="">Delete this shop</h2>
+        <p class="hint">Removes its items, tickets and sales history. Discord channels are left alone.</p>
+        <button class="danger" id="delete-shop">Delete shop</button>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

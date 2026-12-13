@@ -1,0 +1,26 @@
+{
+  "name": "coffee",
+  "version": "2.0.0",
+  "description": "Coffee - a cozy multi-server Discord shop, ticket and vouch bot with a web dashboard",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/*.test.js",
+    "brand": "node scripts/brand-bot.js",
+    "assets": "python3 scripts/make_assets.py"
+  },
+  "keywords": [],
+  "author": "Takumi Labs",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0",
+    "better-sqlite3-session-store": "^0.1.0",
+    "discord.js": "^14.26.4",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0"
+  },
+  "allowScripts": { "better-sqlite3@12.10.0": true }
+}
