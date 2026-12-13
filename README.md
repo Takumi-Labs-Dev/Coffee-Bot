@@ -126,28 +126,6 @@ All data (database, session secret) lives in `./data`, which is mounted into the
 3. Whoever did not fill it presses **Confirm & vouch**.
 4. Stock drops, and the vouch, receipt and stock notice are posted.
 
-## Upgrading from Ebisu
-
-Your items, channels, tickets and sales history carry over. Password logins are replaced by `/dashboard`.
-
-**Do this before removing the old container**, because the old setup kept recent writes inside it:
-
-```bash
-docker exec ebisu node -e "require('/app/bot/db/index.js').db.pragma('wal_checkpoint(TRUNCATE)')"
-docker stop ebisu
-```
-
-Then, in the project folder:
-
-```bash
-mkdir data
-cp database.sqlite data/coffee.sqlite     # keep the original as a backup
-docker rm ebisu
-```
-
-Set `GUILD_ID` in `.env` to your server's ID, and start Coffee. On first start the database is upgraded and a copy is kept at `data/coffee.sqlite.v1-backup`.
-Migrated shops have no seller assigned yet: use `/seller add member:@them shop:<name>`.
-
 ## Development
 
 Everything runs through Docker; change code, then rebuild.
