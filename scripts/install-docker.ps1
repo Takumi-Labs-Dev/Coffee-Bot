@@ -19,5 +19,5 @@ if (Get-Command docker -ErrorAction SilentlyContinue) {
   Write-Host ''
   Write-Host 'Docker Desktop is installed. RESTART the laptop now, open Docker Desktop once, accept the terms,' -ForegroundColor Yellow
   Write-Host 'and wait for "Engine running". In its Settings -> General, tick "Start Docker Desktop when you sign in".' -ForegroundColor Yellow
-  Write-Host 'Then double-click start.bat (or run: docker compose up -d --build).'
+  Write-Host 'Then double-click setup.bat.'
 }
